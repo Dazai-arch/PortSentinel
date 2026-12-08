@@ -42,7 +42,7 @@ export default function Dashboard({ stats = {}, series = [], feed = [] }) {
           {CHARTS.map(([title, key, color]) => (
             <section key={key} className={`${card} min-w-0`}>
               <h2 className="mb-2 text-sm font-semibold">{title}</h2>
-              {series.length === 0 ? (
+              {!series.some((point) => point[key] != null) ? (
                 <p className="flex h-40 items-center justify-center text-sm text-slate-500">No data yet</p>
               ) : (
                 <ResponsiveContainer width="100%" height={160}>
