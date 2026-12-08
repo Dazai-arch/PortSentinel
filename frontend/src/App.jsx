@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import DashboardLayout from "./components/DashboardLayout.jsx";
 import LoadingScreen from "./components/LoadingScreen.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState("Dashboard");
   const [dark, setDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches
   );
@@ -19,13 +23,14 @@ export default function App() {
 
   return (
     <>
-      <button
-        onClick={() => setDark(!dark)}
-        className="fixed right-4 top-4 cursor-pointer rounded-md border border-slate-400 px-3 py-1 text-sm"
-      >
-        {dark ? "Use light theme" : "Use dark theme"}
-      </button>
-      {loading ? <LoadingScreen /> : <h1 className="p-8 text-3xl font-bold">Dashboard</h1>}
+      <ThemeToggle dark={dark} onToggle={() => setDark(!dark)} />
+      {loading ? (
+        <LoadingScreen />
+      ) : (
+        <DashboardLayout page={page} onNavigate={setPage}>
+          {page === "Dashboard" ? <Dashboard /> : <p>This page is not built yet.</p>}
+        </DashboardLayout>
+      )}
     </>
   );
 }
