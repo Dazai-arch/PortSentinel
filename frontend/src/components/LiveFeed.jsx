@@ -40,7 +40,7 @@ export default function LiveFeed({ feed }) {
           ))}
         </div>
 
-        <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+        <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-2 [scrollbar-color:#14b8a680_transparent] [scrollbar-width:thin]">
           {events.length === 0 && (
             <li className="py-8 text-center text-sm text-slate-500">
               {feed.length === 0 ? "No events yet" : "No events match your search"}
