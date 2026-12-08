@@ -1,35 +1,37 @@
 import Logo from "./Logo.jsx";
 
-const PAGES = [
-  "Dashboard", "Port Discovery", "Port Health Checker", "USB Device Monitor",
-  "Network Port Monitor", "Device Inventory", "Live Monitoring", "Security Analysis",
-  "Network Scanner", "Event History", "Reports", "Recommendations",
-  "Privacy Center", "Agent Management", "Settings",
-];
+const MAIN = ["Dashboard", "Port Discovery", "USB Device Monitor", "Network Port Monitor",
+  "Live Monitoring", "Security Analysis", "Reports"];
+const MORE = ["Port Health Checker", "Device Inventory", "Network Scanner", "Event History",
+  "Recommendations", "Privacy Center", "Agent Management", "Settings"];
 
 export default function DashboardLayout({ page, onNavigate, children }) {
   return (
-    <div className="min-h-screen md:flex">
-      <aside className="border-b border-slate-200 p-4 md:w-60 md:shrink-0 md:border-b-0 md:border-r dark:border-slate-800">
-        <div className="mb-4 flex items-center gap-2 text-lg font-bold">
-          <Logo className="h-9 w-9" /> PortSentinel
+    <div className="min-h-screen bg-slate-100 dark:bg-[#0b0e1c]">
+      <header className="flex min-h-16 flex-wrap items-center gap-2 border-b border-slate-300 py-2 pl-4 pr-16 dark:border-slate-800">
+        <div className="mr-3 flex items-center gap-2 font-bold">
+          <Logo className="h-8 w-8" /> PortSentinel
         </div>
-        <nav className="flex gap-1 overflow-x-auto md:flex-col">
-          {PAGES.map((name) => (
+        <nav className="flex flex-wrap items-center gap-1 text-sm">
+          {MAIN.map((name) => (
             <button key={name} onClick={() => onNavigate(name)}
               aria-current={page === name ? "page" : undefined}
-              className={`cursor-pointer whitespace-nowrap rounded-md px-3 py-2 text-left text-sm ${
-                page === name
-                  ? "bg-teal-700 text-white dark:bg-teal-300 dark:text-slate-950"
-                  : "hover:bg-slate-200 dark:hover:bg-slate-800"
+              className={`cursor-pointer rounded-lg border px-3 py-1.5 ${
+                page === name ? "border-teal-500 bg-teal-500/15 font-semibold" : "border-transparent"
               }`}>
               {name}
             </button>
           ))}
+          <select aria-label="More pages" value={MORE.includes(page) ? page : ""}
+            onChange={(e) => onNavigate(e.target.value)}
+            className="rounded-lg bg-slate-100 px-2 py-1.5 dark:bg-[#0b0e1c]">
+            <option value="" disabled>More</option>
+            {MORE.map((name) => <option key={name}>{name}</option>)}
+          </select>
         </nav>
-      </aside>
-      <main className="min-w-0 flex-1 p-6 md:p-8">
-        <h1 className="mb-6 pr-12 text-2xl font-bold">{page}</h1>
+      </header>
+      <main className="p-4">
+        {page !== "Dashboard" && <h1 className="mb-4 text-2xl font-bold">{page}</h1>}
         {children}
       </main>
     </div>
