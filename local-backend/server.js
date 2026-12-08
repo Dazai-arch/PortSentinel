@@ -36,7 +36,7 @@ function compare(before, now, time) {
 
 app.post("/api/agent/snapshot", (req, res) => {
   if (req.get("x-agent-token") !== TOKEN) return res.sendStatus(401);
-  const { cpu, memory, ports, adapters } = req.body ?? {};
+  const { cpu, memory, ports, adapters, system } = req.body ?? {};
   if (!Number.isFinite(cpu) || !Number.isFinite(memory) || !Array.isArray(ports) || !adapters) {
     return res.sendStatus(400);
   }
@@ -47,6 +47,7 @@ app.post("/api/agent/snapshot", (req, res) => {
   lastSeen = Date.now();
   state.stats = { agent: "Connected", cpu: `${cpu}%`, memory: `${memory}%`, ports: ports.length };
   state.series = [...state.series, { time, cpu, memory, ports: ports.length }].slice(-30);
+  state.system = Array.isArray(system) ? system : [];
   io.emit("state", state);
   res.sendStatus(204);
 });
@@ -54,6 +55,7 @@ app.post("/api/agent/snapshot", (req, res) => {
 setInterval(() => {
   if (state.stats.agent === "Connected" && Date.now() - lastSeen > 15000) {
     state.stats = { agent: "Not connected" };
+    state.system = [];
     io.emit("state", state);
   }
 }, 5000);

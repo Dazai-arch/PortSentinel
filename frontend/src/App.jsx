@@ -6,7 +6,7 @@ import useMonitor from "./hooks/useMonitor.js";
 import Dashboard from "./pages/Dashboard.jsx";
 
 export default function App() {
-  const { ready, stats, series, feed } = useMonitor();
+  const { ready, stats, series, feed, system } = useMonitor();
   const [page, setPage] = useState("Dashboard");
   const [dark, setDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -24,7 +24,7 @@ export default function App() {
       ) : (
         <DashboardLayout page={page} onNavigate={setPage}>
           {page === "Dashboard" ? (
-            <Dashboard stats={stats} series={series} feed={feed} />
+            <Dashboard stats={stats} series={series} feed={feed} system={system} />
           ) : (
             <p>This page is not built yet.</p>
           )}

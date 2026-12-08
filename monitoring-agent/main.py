@@ -5,6 +5,8 @@ import time
 import psutil
 import requests
 
+from system_info import system_cards
+
 URL = "http://127.0.0.1:4000/api/agent/snapshot"
 TOKEN = os.environ["AGENT_TOKEN"]
 
@@ -20,6 +22,7 @@ def snapshot():
         "cpu": psutil.cpu_percent(interval=1),
         "memory": psutil.virtual_memory().percent,
         "ports": sorted(ports),
+        "system": system_cards(),
         "adapters": {name: s.isup for name, s in psutil.net_if_stats().items()},
     }
 
