@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import DashboardLayout from "./components/DashboardLayout.jsx";
 import LoadingScreen from "./components/LoadingScreen.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
+import useMonitor from "./hooks/useMonitor.js";
 import Dashboard from "./pages/Dashboard.jsx";
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const { ready, stats, series, feed } = useMonitor();
   const [page, setPage] = useState("Dashboard");
   const [dark, setDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -15,20 +16,18 @@ export default function App() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
-  // Temporary delay. Replace with a real backend check later.
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2500);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <>
       <ThemeToggle dark={dark} onToggle={() => setDark(!dark)} />
-      {loading ? (
+      {!ready ? (
         <LoadingScreen />
       ) : (
         <DashboardLayout page={page} onNavigate={setPage}>
-          {page === "Dashboard" ? <Dashboard /> : <p>This page is not built yet.</p>}
+          {page === "Dashboard" ? (
+            <Dashboard stats={stats} series={series} feed={feed} />
+          ) : (
+            <p>This page is not built yet.</p>
+          )}
         </DashboardLayout>
       )}
     </>
